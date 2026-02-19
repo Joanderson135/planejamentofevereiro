@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fevereiro Completo — @ojoandersonmaia</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f4ef;--black:#111010;--orange:#e84510;--gold:#b8860b;--green:#1a7a4a;--gray:#e8e4dc;--gray-dark:#6b6560;--white:#fff;--border:#ddd8cf}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--black);font-family:'Sora',sans-serif;font-size:14px;line-height:1.6}
+.nav{position:sticky;top:0;background:var(--black);padding:0 40px;display:flex;align-items:center;z-index:100;border-bottom:2px solid var(--orange);overflow-x:auto}
+.nav-brand{font-family:'Bebas Neue';font-size:22px;color:var(--orange);padding:14px 0;margin-right:24px;white-space:nowrap;flex-shrink:0}
+.nav a{color:#aaa;text-decoration:none;font-family:'JetBrains Mono';font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:16px 12px;white-space:nowrap;transition:color .2s}
+.nav a:hover{color:white}
+.hero{background:var(--black);color:white;padding:70px 60px 60px;position:relative;overflow:hidden}
+.hero::after{content:'FEV';position:absolute;right:40px;bottom:-30px;font-family:'Bebas Neue';font-size:220px;color:#1e1e1e;line-height:1;pointer-events:none}
+.hero-label{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:16px}
+.hero h1{font-family:'Bebas Neue';font-size:clamp(48px,8vw,90px);line-height:.95;margin-bottom:24px}
+.hero h1 em{color:var(--orange);font-style:normal}
+.hero p{font-size:15px;color:#aaa;max-width:560px;font-weight:300;line-height:1.8}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border)}
+.stat{background:white;padding:28px 32px;text-align:center}
+.stat-val{font-family:'Bebas Neue';font-size:52px;color:var(--orange);line-height:1;margin-bottom:6px}
+.stat-label{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gray-dark)}
+.sec{padding:60px;border-bottom:1px solid var(--border)}
+.sec-alt{background:white}
+.sec-label{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:24px;display:flex;align-items:center;gap:12px}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.sec h2{font-family:'Bebas Neue';font-size:clamp(28px,4vw,52px);letter-spacing:.03em;margin-bottom:8px}
+.sec h2 em{color:var(--orange);font-style:normal}
+.sub{color:var(--gray-dark);font-size:13px;font-weight:300;margin-bottom:36px;max-width:600px}
+/* CALENDAR */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--border);border:1px solid var(--border)}
+.cal-h{background:var(--black);color:white;text-align:center;padding:10px;font-family:'JetBrains Mono';font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+.cal-c{background:white;padding:14px 12px;min-height:90px;font-size:12px}
+.cal-c.empty{background:var(--bg)}
+.cal-c.rest{background:#f0ede8}
+.cal-date{font-family:'Bebas Neue';font-size:22px;color:var(--gray-dark);margin-bottom:5px;line-height:1}
+.cal-c.post .cal-date{color:var(--orange)}
+.cpill{display:inline-block;font-family:'JetBrains Mono';font-size:8px;letter-spacing:.08em;text-transform:uppercase;padding:2px 5px;margin-bottom:5px}
+.p1{background:#fff1ed;color:var(--orange)}.p2{background:#edf7f2;color:var(--green)}.p3{background:#fef9e7;color:var(--gold)}.p4{background:#f0edff;color:#6b3fa0}
+.cal-title{font-size:10px;font-weight:600;line-height:1.3;color:var(--black)}
+.cal-fmt{font-size:10px;color:var(--gray-dark);margin-top:3px}
+/* POSTS */
+.post-card{background:white;border:1px solid var(--border);margin-bottom:2px;overflow:hidden}
+.post-hdr{display:grid;grid-template-columns:72px 1fr auto;align-items:center;cursor:pointer;transition:background .2s}
+.post-hdr:hover{background:#fff5f2}
+.post-num{color:white;font-family:'Bebas Neue';font-size:28px;text-align:center;padding:20px 0;height:100%;display:flex;align-items:center;justify-content:center}
+.post-meta{padding:18px 22px}
+.post-date{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--gray-dark);margin-bottom:4px}
+.post-title{font-family:'Bebas Neue';font-size:19px;letter-spacing:.03em;color:var(--black);line-height:1.2}
+.post-badges{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+.badge{font-family:'JetBrains Mono';font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px}
+.badge-fmt{background:var(--gray);color:var(--gray-dark)}
+.b-ok{background:#edf7f2;color:var(--green)}
+.b-fix{background:#fff8e1;color:var(--gold)}
+.post-arr{padding:20px 22px;font-size:18px;color:var(--gray-dark);transition:transform .3s}
+.post-body{display:none;border-top:1px solid var(--border)}
+.post-body.open{display:block}
+.tabs{display:flex;background:var(--bg);border-bottom:1px solid var(--border)}
+.tab{padding:10px 18px;font-family:'JetBrains Mono';font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gray-dark);cursor:pointer;border-bottom:2px solid transparent;transition:all .2s}
+.tab.on{color:var(--orange);border-bottom-color:var(--orange);background:white}
+.tc{display:none;padding:28px}
+.tc.on{display:block}
+/* CONTENT */
+.cblock{background:var(--bg);border:1px solid var(--border);padding:20px;margin-bottom:16px}
+.cblock-label{font-family:'JetBrains Mono';font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--orange);margin-bottom:10px;display:block}
+.ctext{font-size:13px;line-height:1.9;color:var(--black);white-space:pre-wrap}
+.ctip{margin-top:14px;padding:12px 16px;background:white;border-left:3px solid var(--orange);font-size:12px;color:var(--gray-dark)}
+/* ANÁLISE */
+.ablock{background:white;border:1px solid var(--border);overflow:hidden;margin-bottom:14px}
+.ahdr{background:var(--black);color:white;padding:12px 18px;font-family:'JetBrains Mono';font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+.abody{padding:18px}
+.crow{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--bg)}
+.crow:last-child{border-bottom:none}
+.ci{font-size:16px;flex-shrink:0;margin-top:2px}
+.clabel{font-weight:600;font-size:13px;margin-bottom:3px}
+.cdesc{font-size:12px;color:var(--gray-dark);line-height:1.6}
+.score{display:flex;align-items:center;gap:16px;background:var(--bg);padding:16px 20px;margin-bottom:16px}
+.score-n{font-family:'Bebas Neue';font-size:52px;line-height:1;color:var(--green)}
+.score-n.med{color:var(--gold)}
+.score-l{font-size:12px;color:var(--gray-dark)}
+.score-l strong{display:block;font-size:14px;color:var(--black);font-weight:600}
+/* CORREÇÃO */
+.corr{background:#edf7f2;border:1px solid #a8d5be;padding:22px;margin-bottom:14px}
+.corr-label{font-family:'JetBrains Mono';font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--green);margin-bottom:12px;display:block}
+.corr-text{font-size:13px;line-height:2;color:var(--black);white-space:pre-wrap}
+.vsrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.vsb{padding:14px;font-size:12px;line-height:1.8;white-space:pre-wrap}
+.antes{background:#fdf0ef;border:1px solid #e8b4b0}
+.depois{background:#edf7f2;border:1px solid #a8d5be}
+.vsbl{font-family:'JetBrains Mono';font-size:9px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;font-weight:600}
+.antes .vsbl{color:#c0392b}.depois .vsbl{color:var(--green)}
+footer{background:var(--black);color:white;padding:40px 60px;display:flex;justify-content:space-between;align-items:center}
+footer .logo{font-family:'Bebas Neue';font-size:28px}
+footer .logo em{color:var(--orange);font-style:normal}
+footer p{font-family:'JetBrains Mono';font-size:10px;color:#666}
+@media(max-width:768px){.sec,.hero{padding:40px 20px}.stats{grid-template-columns:repeat(2,1fr)}.cal{grid-template-columns:repeat(3,1fr)}.vsrow{grid-template-columns:1fr}footer{flex-direction:column;gap:16px;text-align:center}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand">@OJOANDERSONMAIA</div>
+  <a href="#cal">Calendário</a>
+  <a href="#p1">Post 1 — 20/Fev</a>
+  <a href="#p2">Post 2 — 21/Fev</a>
+  <a href="#p3">Post 3 — 23/Fev</a>
+  <a href="#p4">Post 4 — 24/Fev</a>
+  <a href="#p5">Post 5 — 25/Fev</a>
+  <a href="#p6">Post 6 — 26/Fev</a>
+  <a href="#p7">Post 7 — 27/Fev</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-label">// Execução Editorial — Fevereiro 2025</div>
+  <h1>PLANO COMPLETO<br><em>FEV 20 → 28</em></h1>
+  <p>7 postagens criadas, analisadas e corrigidas pelo Analista de Conteúdo. Prontas para enviar à criação. Tema central do mês: <strong style="color:white">Fundamentos do E-commerce que Escala.</strong></p>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-val">7</div><div class="stat-label">Posts prontos</div></div>
+  <div class="stat"><div class="stat-val">9</div><div class="stat-label">Dias restantes</div></div>
+  <div class="stat"><div class="stat-val">4</div><div class="stat-label">Pilares cobertos</div></div>
+  <div class="stat"><div class="stat-val">100%</div><div class="stat-label">Revisados</div></div>
+</div>
+
+<!-- CALENDÁRIO -->
+<div class="sec" id="cal">
+  <div class="sec-label">Visão Geral</div>
+  <h2>CALENDÁRIO <em>FEV 2025</em></h2>
+  <p class="sub">Tema: Fundamentos do E-commerce. 7 posts entre 20–27. Domingo e último sábado = análise e descanso.</p>
+  <div class="cal">
+    <div class="cal-h">SEG</div><div class="cal-h">TER</div><div class="cal-h">QUA</div><div class="cal-h">QUI</div><div class="cal-h">SEX</div><div class="cal-h">SÁB</div><div class="cal-h">DOM</div>
+    <div class="cal-c empty"></div><div class="cal-c empty"></div><div class="cal-c empty"></div><div class="cal-c empty"></div>
+    <div class="cal-c post"><div class="cal-date">20</div><span class="cpill p1">Edu</span><div class="cal-title">5 Erros que Matam Seu E-commerce</div><div class="cal-fmt">📋 Carrossel 8 slides</div></div>
+    <div class="cal-c post"><div class="cal-date">21</div><span class="cpill p3">Com</span><div class="cal-title">Qual é o Maior Problema do Seu E-commerce?</div><div class="cal-fmt">📸 Post + Stories</div></div>
+    <div class="cal-c rest"><div class="cal-date">22</div><div style="font-size:11px;color:var(--gray-dark);margin-top:4px">⛔ Descanso<br>Análise semana</div></div>
+    <div class="cal-c post"><div class="cal-date">23</div><span class="cpill p2">Prova</span><div class="cal-title">Case: R$30k em 4 dias</div><div class="cal-fmt">🎬 Reels 45s</div></div>
+    <div class="cal-c post"><div class="cal-date">24</div><span class="cpill p1">Edu</span><div class="cal-title">O Que é ROAS e Por Que Ele Está Mentindo</div><div class="cal-fmt">📋 Carrossel</div></div>
+    <div class="cal-c post"><div class="cal-date">25</div><span class="cpill p3">Com</span><div class="cal-title">Jornada do Cliente no E-commerce</div><div class="cal-fmt">📋 Carrossel</div></div>
+    <div class="cal-c post"><div class="cal-date">26</div><span class="cpill p2">Prova</span><div class="cal-title">Auditei E-commerce de R$200k/mês</div><div class="cal-fmt">🎬 Reels</div></div>
+    <div class="cal-c post"><div class="cal-date">27</div><span class="cpill p4">Conv</span><div class="cal-title">Você Está Pronto Para Escalar?</div><div class="cal-fmt">📸 Post + CTA</div></div>
+    <div class="cal-c rest"><div class="cal-date">28</div><div style="font-size:11px;color:var(--gray-dark);margin-top:4px">📊 Análise mensal<br>Planejamento março</div></div>
+  </div>
+</div>
+
+<!-- ====== POST 1 ====== -->
+<div class="sec sec-alt" id="p1">
+  <div class="sec-label">20 de Fevereiro — Sexta-feira</div>
+  <h2>POST <em>01</em> — Educação</h2>
+  <p class="sub">Pilar 1 | Carrossel 8 slides | Tema do mês: Fundamentos</p>
+  <div class="post-card">
+    <div class="post-hdr" onclick="tog('b1','a1')">
+      <div class="post-num" style="background:var(--orange)">01</div>
+      <div class="post-meta">
+        <div class="post-date">Sex 20/Fev · Carrossel · Pilar 1 — Educação</div>
+        <div class="post-title">5 ERROS QUE MATAM SEU E-COMMERCE (MESMO INVESTINDO EM TRÁFEGO)</div>
+        <div class="post-badges"><span class="badge badge-fmt">Carrossel 8 slides</span><span class="badge b-fix">✎ Corrigido</span></div>
+      </div>
+      <div class="post-arr" id="a1">▼</div>
+    </div>
+    <div class="post-body" id="b1">
+      <div class="tabs">
+        <div class="tab on" onclick="stab('1','r')">📝 Rascunho</div>
+        <div class="tab" onclick="stab('1','a')">🔍 Análise</div>
+        <div class="tab" onclick="stab('1','f')">✅ Final</div>
+      </div>
+      <div class="tc on" id="1r">
+        <div class="cblock"><span class="cblock-label">Slide 1 — Capa</span><div class="ctext">5 ERROS QUE MATAM SEU E-COMMERCE
+(Mesmo investindo em tráfego)
+👇 Salva antes de perder mais dinheiro</div></div>
+        <div class="cblock"><span class="cblock-label">Slide 2 — Erro 1</span><div class="ctext">ERRO 1: CHECKOUT COMPLICADO
+Cada campo a mais = cliente perdido.
+Login obrigatório, muitos passos, sem Pix.
+70% dos carrinhos são abandonados por isso.</div></div>
+        <div class="cblock"><span class="cblock-label">Slide 3 — Erro 2</span><div class="ctext">ERRO 2: FRETE ABSURDO
+Produto de R$50, frete de R$40?
+O cliente compra do concorrente.
+Frete é a principal razão de abandono de carrinho no Brasil.</div></div>
+        <div class="cblock"><span class="cblock-label">Slide 4 — Erro 3</span><div class="ctext">ERRO 3: ZERO PROVA SOCIAL
+Sem avaliações, sem fotos reais de clientes.
+A pessoa quer comprar mas não confia.
+Prova social é o ativo mais barato e mais poderoso do e-commerce.</div></div>
+        <div class="cblock"><span class="cblock-label">Slide 5 — Erro 4</span><div class="ctext">ERRO 4: DESCRIÇÃO GENÉRICA
+"Produto de qualidade premium" não vende.
+Benefícios vendem. Transformação vende.
+O que o cliente GANHA comprando isso?</div></div>
+        <div class="cblock"><span class="cblock-label">Slide 6 — Erro 5</span><div class="ctext">ERRO 5: SEM RETARGETING
+97% das pessoas saem sem comprar.
+Você não tem pixel configurado?
+Esse dinheiro está indo embora todo dia.</div></div>
+        <div class="cblock"><span class="cblock-label">Slide 7 — Recap</span><div class="ctext">RESUMINDO:
+✗ Checkout complicado
+✗ Frete absurdo
+✗ Zero prova social
+✗ Descrição genérica
+✗ Sem retargeting
+Quantos você está cometendo?</div></div>
+        <div class="cblock"><span class="cblock-label">Slide 8 — CTA original</span><div class="ctext">Quer saber qual desses erros está travando o seu e-commerce?
+Me chama no direct ou acessa o link da bio.
+Faço um diagnóstico gratuito.</div></div>
+        <div class="cblock"><span class="cblock-label">Legenda</span><div class="ctext">Eu já vi lojas investindo R$5.000/mês em tráfego e faturando R$3.000.
+O problema nunca era o tráfego. Era a loja.
+Esses 5 erros aparecem em 9 de cada 10 e-commerces que eu audito.
+Salva e me conta nos comentários: qual erro você identificou?
+#ecommerce #metaads #googleads #trafegopago #lojavirtual</div></div>
+        <div class="ctip"><strong>Design:</strong> Fundo preto, texto branco, números do erro em laranja grande. Slide limpo, tipografia forte. Sem imagens desnecessárias.</div>
+      </div>
+      <div class="tc" id="1a">
+        <div class="score"><div class="score-n med">87</div><div class="score-l"><strong>Bom — Aprovado com 2 ajustes</strong>Post sólido. Gancho forte, estrutura correta. Dois pontos precisam de correção.</div></div>
+        <div class="ablock">
+          <div class="ahdr">🔍 ANÁLISE DO ANALISTA DE CONTEÚDO</div>
+          <div class="abody">
+            <div class="crow"><span class="ci">✅</span><div><div class="clabel">Gancho excelente</div><div class="cdesc">"Mesmo investindo em tráfego" atinge direto quem já gasta e não tem resultado. Alta identificação.</div></div></div>
+            <div class="crow"><span class="ci">✅</span><div><div class="clabel">Estrutura G.A.V.E. respeitada</div><div class="cdesc">Gancho forte na capa, valor em cada slide, engajamento no recap. Metodologia correta.</div></div></div>
+            <div class="crow"><span class="ci">✅</span><div><div class="clabel">Legenda poderosa</div><div class="cdesc">Contraste R$5k investido x R$3k faturado gera identificação imediata. Abre o post certo.</div></div></div>
+            <div class="crow"><span class="ci">⚠️</span><div><div class="clabel">Slide 6 — Retargeting sem orientação</div><div class="cdesc">Citar o erro sem dar nenhuma direção deixa o leitor frustrado. Adicione uma linha prática de solução.</div></div></div>
+            <div class="crow"><span class="ci">⚠️</span><div><div class="clabel">Slide 8 — CTA de venda em post de topo</div><div class="cdesc">Pedir diagnóstico pago num post educativo de topo de funil quebra a reciprocidade. Substitua por CTA de engajamento.</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="tc" id="1f">
+        <div class="vsrow">
+          <div class="vsb antes"><div class="vsbl">⚠ Antes — Slide 6</div>ERRO 5: SEM RETARGETING
+97% das pessoas saem sem comprar.
+Você não tem pixel configurado?
+Esse dinheiro está indo embora todo dia.</div>
+          <div class="vsb depois"><div class="vsbl">✅ Depois — Slide 6</div>ERRO 5: SEM RETARGETING
+97% das pessoas saem sem comprar na 1ª visita.
+Com pixel ativo você persegue esse cliente por dias.
+Sem pixel = jogar fora 97% do seu investimento.
+➜ Solução: instale o pixel hoje e crie uma campanha de remarketing simples.</div>
+        </div>
+        <div class="vsrow">
+          <div class="vsb antes"><div class="vsbl">⚠ Antes — Slide 8 CTA</div>Me chama no direct ou acessa o link da bio.
+Faço um diagnóstico gratuito.</div>
+          <div class="vsb depois"><div class="vsbl">✅ Depois — Slide 8 CTA</div>Salva esse carrossel.
+Na próxima semana vou mostrar como corrigir cada um desses erros passo a passo.
+Comenta: qual erro você identificou no seu negócio? 👇</div>
+        </div>
+        <div class="corr">
+          <span class="corr-label">✅ Legenda Final Aprovada</span>
+          <div class="corr-text">Eu já vi lojas investindo R$5.000/mês em tráfego e faturando R$3.000.
+
+O problema nunca era o tráfego. Era a loja.
+
+Esses 5 erros aparecem em 9 de cada 10 e-commerces que audito — e o melhor: são simples de corrigir quando você sabe onde olhar.
+
+Salva esse carrossel e me conta nos comentários: qual erro você identificou?
+
+👇 Comenta aqui
+
+#ecommerce #metaads #googleads #trafegopago #lojavirtual #empreendedorismo</div>
+        </div>
+        <div class="ctip"><strong>Status:</strong> ✅ Aprovado para criação. Postar sexta 20/Fev entre 18h–20h.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== POST 2 ====== -->
+<div class="sec" id="p2">
+  <div class="sec-label">21 de Fevereiro — Sábado</div>
+  <h2>POST <em>02</em> — Comunidade</h2>
+  <p class="sub">Pilar 3 | Post Imagem + 3 Stories | Engajamento e pesquisa de audiência</p>
+  <div class="post-card">
+    <div class="post-hdr" onclick="tog('b2','a2')">
+      <div class="post-num" style="background:var(--gold)">02</div>
+      <div class="post-meta">
+        <div class="post-date">Sáb 21/Fev · Post + Stories · Pilar 3 — Comunidade</div>
+        <div class="post-title">QUAL É O MAIOR PROBLEMA DO SEU E-COMMERCE HOJE?</div>
+        <div class="post-badges"><span class="badge badge-fmt">Post + 3 Stories</span><span class="badge b-ok">✓ Aprovado</span></div>
+      </div>
+      <div class="post-arr" id="a2">▼</div>
+    </div>
+    <div class="post-body" id="b2">
+      <div class="tabs">
+        <div class="tab on" onclick="stab('2','r')">📝 Rascunho</div>
+        <div class="tab" onclick="stab('2','a')">🔍 Análise</div>
+        <div class="tab" onclick="stab('2','f')">✅ Final</div>
+      </div>
+      <div class="tc on" id="2r">
+        <div class="cblock"><span class="cblock-label">Post Principal — Imagem tipográfica</span><div class="ctext">PERGUNTA HONESTA:
+
+Qual é o maior problema do seu e-commerce agora?
+
+A) Pouco tráfego
+B) Muita visita, pouca venda
+C) Frete alto quebrando a conversão
+D) Não sei nem por onde começar
+
+Comenta a letra aqui 👇</div></div>
+        <div class="cblock"><span class="cblock-label">Legenda</span><div class="ctext">Depois de auditar mais de 50 e-commerces, percebi que os problemas se repetem.
+
+E o mais curioso: a maioria das lojas tem tráfego. O problema está em outro lugar.
+
+Me conta a sua realidade nos comentários — vou responder cada um.
+
+👇 Comenta a letra
+#ecommerce #donodeecommerce #lojavirtual #trafegopago #empreendedorismo</div></div>
+        <div class="cblock"><span class="cblock-label">Story 1 — Enquete</span><div class="ctext">ENQUETE: Seu maior desafio no e-commerce hoje?
+🔴 Tráfego fraco, pouca visita
+🟡 Tráfego bom, conversão ruim</div></div>
+        <div class="cblock"><span class="cblock-label">Story 2 — Caixa de perguntas</span><div class="ctext">Me conta um erro que você cometeu no seu e-commerce e não quer repetir. Vou responder todos aqui!
+[CAIXA DE PERGUNTAS ABERTA]</div></div>
+        <div class="cblock"><span class="cblock-label">Story 3 — No dia seguinte</span><div class="ctext">[Postar domingo 22] Vocês mandaram muito! Aqui estão as respostas mais comuns — e o que você pode fazer em cada situação...</div></div>
+        <div class="ctip"><strong>Design:</strong> Fundo escuro, 4 opções em blocos coloridos, letra grande. Visual de quiz/enquete.</div>
+      </div>
+      <div class="tc" id="2a">
+        <div class="score"><div class="score-n">94</div><div class="score-l"><strong>Excelente — Aprovado direto</strong>Post de comunidade bem estruturado. Gera dados reais sobre a audiência sem custo.</div></div>
+        <div class="ablock">
+          <div class="ahdr">🔍 ANÁLISE DO ANALISTA DE CONTEÚDO</div>
+          <div class="abody">
+            <div class="crow"><span class="ci">✅</span><div><div class="clabel">Pergunta poderosa e inclusiva</div><div class="cdesc">As 4 opções cobrem todas as dores principais. Qualquer dono de e-commerce se identifica com pelo menos uma.</div></div></div>
+            <div class="crow"><span class="ci">✅</span><div><div class="clabel">Autoridade sutil na legenda</div><div class="cdesc">"Depois de auditar mais de 50 e-commerces" posiciona você sem soar arrogante. Perfeito para post de comunidade.</div></div></div>
+            <div class="crow"><span class="ci">✅</span><div><div class="clabel">Sequência de stories inteligente</div><div class="cdesc">Enquete → caixa de perguntas → resposta no dia seguinte. Loop de 2 dias de engajamento. Estratégia correta.</div></div></div>
+            <div class="crow"><span class="ci">✅</span><div><div class="clabel">CTA de comprometimento público</div><div class="cdesc">"Vou responder cada um" cria obrigação positiva e incentiva mais respostas. Técnica validada por Seth Godin.</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="tc" id="2f">
+        <div class="corr">
+          <span class="corr-label">✅ Aprovado sem alterações — Versão final = Rascunho original</span>
+          <div class="corr-text">POST APROVADO DIRETO.
+
+Legenda final confirmada:
+
+Depois de auditar mais de 50 e-commerces, percebi que os problemas se repetem.
+
+E o mais curioso: a maioria das lojas tem tráfego. O problema está em outro lugar.
+
+Me conta a sua realidade nos comentários — vou responder cada um.
+
+👇 Comenta a letra
+
+#ecommerce #donodeecommerce #lojavirtual #trafegopago #empreendedorismo</div>
+        </div>
+        <div class="ctip"><strong>Status:</strong> ✅ Aprovado. Postar sábado 21/Fev entre 10h–12h. Stories logo após publicar o post.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== POST 3 ====== -->
+<div class="sec sec-alt" id="p3">
+  <div class="sec-label">23 de Fevereiro — Segunda-feira</div>
+  <h2>POST <em>03</em> — Prova Social</h2>
+  <p class="sub">Pilar 2 | Reels 45 segundos | Case real com números</p>
+  <div class="post-card">
+    <div class="post-hdr" onclick="tog('b3','a3')">
+      <div class="post-num" style="background:var(--green)">03</div>
+      <div class="post-meta">
+        <div class="post-date">Seg 23/Fev · Reels 45s · Pilar 2 — Prova Social</div>
+        <div class="post-title">COMO UMA LOJA FATUROU R$30K EM 4 DIAS INVESTINDO R$3.600 EM ADS</div>
+        <div class="post-badges"><span class="badge badge-fmt">Reels 45s</span><span class="badge b-fix">✎ Corrigido</span></div>
+      </div>
+      <div class="post-arr" id="a3">▼</div>
+    </div>
+    <div class="post-body" id="b3">
+      <div class="tabs">
+        <div class="tab on" onclick="stab('3','r')">📝 Roteiro</div>
+        <div class="tab" onclick="stab('3','a')">🔍 Análise</div>
+        <div class="tab" onclick="stab('3','f')">✅ Final</div>
+      </div>
+      <div class="tc on" id="3r">
+        <div class="cblock"><span class="cblock-label">Roteiro Original</span><div class="ctext">[0–3s] GANCHO:
+"Essa loja faturou 30 mil reais em 4 dias investindo apenas 3.600 reais em anúncios."
+
+[3–10s] CONTEXTO:
+"Quando chegou até mim, estava faturando R$8k por mês com ads desorganizados e ROAS de 1.2."
+
+[10–25s] O QUE FOI FEITO:
+"Fiz 3 coisas: separei público frio de quente, criei criativo focado no benefício real do produto, e ativei retargeting."
+
+[25–38s] RESULTADO:
+"Em 4 dias: R$30.847 faturados. ROAS de 8.5. Mesmo produto, mesma loja."
+
+[38–45s] CTA:
+"Segue aqui porque toda semana mostro o que está funcionando de verdade no tráfego para e-commerce."</div></div>
+        <div class="cblock"><span class="cblock-label">Legenda Original</span><div class="ctext">Tráfego não é o problema da maioria dos e-commerces. É a estrutura.
+
+Essa loja tinha produto bom, tinha público, tinha verba. Só precisava de estrutura.
+
+3 ajustes. 4 dias. R$30k.
+
+Salva se você quer entender como estrutura certa muda tudo.
+
+#ecommerce #trafegopago #metaads #resultados #escalaecommerce</div></div>
+      </div>
+      <div class="tc" id="3a">
+        <div class="score"><div class="score-n med">82</div><div class="score-l"><strong>Bom — 2 ajustes importantes</strong>Case poderoso. Gancho forte. Mas o roteiro perde força no meio e o CTA é genérico demais.</div></div>
+        <div class="ablock">
+          <div class="ahdr">🔍 ANÁLISE DO ANALISTA DE CONTEÚDO</div>
+          <div class="abody">
+            <div class="crow"><span class="ci">✅</span><div><div class="clabel">Gancho devastador</div><div class="cdesc">Números específicos logo nos primeiros 3 segundos. ROAS implícito no contraste investimento x faturamento. Segura o scroll.</div></div></div>
+            <div class="crow"><span class="ci">✅</span><div><div class="clabel">Legenda tem ritmo certo</div><div class="cdesc">"3 ajustes. 4 dias. R$30k." é uma frase de impacto puro. Mantém no post final.</div></div></div>
+            <div class="crow"><span class="ci">⚠️</span><div><div class="clabel">Segmento 10–25s muito técnico e rápido</div><div class="cdesc">"Separei público frio de quente, criei criativo, ativei retargeting" — tudo junto em 15 segundos fica confuso. Simplifica para 1 insight central.</div></div></div>
+            <div class="crow"><span class="ci">⚠️</span><div><div class="clabel">CTA final genérico</div><div class="cdesc">"Toda semana mostro o que funciona" é fraco. Substitua por algo que gere ação imediata: salvar, comentar ou seguir por uma razão específica.</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="tc" id="3f">
+        <div class="vsrow">
+          <div class="vsb antes"><div class="vsbl">⚠ Antes — [10–25s]</div>"Fiz 3 coisas: separei público frio de quente, criei criativo focado no benefício real do produto, e ativei o retargeting para quem visitou o site."</div>
+          <div class="vsb depois"><div class="vsbl">✅ Depois — [10–25s]</div>"O maior problema? Os anúncios estavam falando do produto. Mudei para falar da transformação — o que a pessoa sente depois de comprar. Só isso já mudou tudo."</div>
+        </div>
+        <div class="vsrow">
+          <div class="vsb antes"><div class="vsbl">⚠ Antes — CTA [38–45s]</div>"Segue aqui porque toda semana mostro o que está funcionando de verdade no tráfego para e-commerce."</div>
+          <div class="vsb depois"><div class="vsbl">✅ Depois — CTA [38–45s]</div>"Se você tem e-commerce e quer entender como a estrutura muda o resultado — salva esse vídeo e me segue. Semana que vem mostro o passo a passo completo."</div>
+        </div>
+        <div class="corr">
+          <span class="corr-label">✅ Roteiro Final Aprovado</span>
+          <div class="corr-text">[0–3s] GANCHO:
+"Essa loja faturou R$30.847 em 4 dias investindo R$3.600 em anúncios."
+
+[3–10s] CONTEXTO:
+"Quando chegou até mim, faturava R$8k por mês. ROAS de 1.2. Investindo e perdendo dinheiro."
+
+[10–28s] INSIGHT CENTRAL:
+"O maior problema? Os anúncios falavam do produto. Mudei para falar da transformação — o que a pessoa sente depois de comprar. Só isso já mudou tudo."
+
+[28–38s] RESULTADO:
+"4 dias depois: R$30.847 faturados. ROAS de 8.5. Mesmo produto. Mesma loja. Estrutura diferente."
+
+[38–45s] CTA:
+"Se você tem e-commerce e quer entender como estrutura muda resultado — salva esse vídeo e me segue. Semana que vem mostro o passo a passo completo."
+
+---
+LEGENDA FINAL:
+Tráfego não é o problema da maioria dos e-commerces.
+
+É a estrutura.
+
+Essa loja tinha produto bom, público qualificado e verba para investir. Faltava só uma coisa: comunicar a transformação, não o produto.
+
+3 ajustes. 4 dias. R$30k.
+
+Salva esse vídeo se você quer entender como estrutura certa muda tudo.
+
+#ecommerce #trafegopago #metaads #resultados #escalaecommerce #gestordetrafego</div>
+        </div>
+        <div class="ctip"><strong>Status:</strong> ✅ Aprovado. Gravar olhando para câmera. Fundo limpo ou escritório. Legendas no vídeo. Postar segunda 23/Fev entre 12h–14h.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== POST 4 ====== -->
+<div class="sec" id="p4">
+  <div class="sec-label">24 de Fevereiro — Terça-feira</div>
+  <h2>POST <em>04</em> — Educação</h2>
+  <p class="sub">Pilar 1 | Carrossel 7 slides | Conceito técnico simplificado</p>
+  <div class="post-card">
+    <div class="post-hdr" onclick="tog('b4','a4')">
+      <div class="post-num" style="background:var(--orange)">04</div>
+      <div class="post-meta">
+        <div class="post-date">Ter 24/Fev · Carrossel · Pilar 1 — Educação</div>
+        <div class="post-title">O QUE É ROAS E POR QUE ELE ESTÁ MENTINDO PRA VOCÊ</div>
+        <div class="post-badges"><span class="badge badge-fmt">Carrossel 7 slides</span><span class="badge b-fix">✎ Corrigido</span></div>
+      </div>
+      <div class="post-arr" id="a4">▼</div>
+    </div>
+    <div class="post-body" id="b4">
+      <div class="tabs">
+        <div class="tab on" onclick="stab('4','r')">📝 Rascunho</div>
+        <div class="tab" onclick="stab('4','a')">🔍 Análise</div>
+        <div class="tab" onclick="stab('4','f')">✅ Final</div>
+      </div>
+      <div class="tc on" id="4r">
+        <div class="cblock"><span class="cblock-label">Slide 1 — Capa</span><div class="ctext">ROAS ALTO NÃO SIGNIFICA QUE VOCÊ ESTÁ LUCRANDO
+
+(E eu vou te provar agora)</div></div>
+        <div class="cblock"><span class="cblock-label">Slide 2 — O que é ROAS</span><div class="ctext">ROAS = Retorno sobre Gasto em Anúncio
+
+Fórmula: Receita ÷ Investimento
+
+Exemplo: Investiu R$1.000, faturou R$4.000 = ROAS 4.</div></div>
+        <div class="cblock"><span class="cblock-label">Slide 3 — O problema</span><div class="ctext">ROAS 4 parece ótimo. Mas...
+
+Se seu produto custa R$100 e você vende por R$150, sua margem é 33%.
+
+Com ROAS 4: para cada R$1.000 investido, fatura R$4.000, mas seu lucro bruto é só R$1.320.
+
+Depois de custos fixos, você pode estar no zero a zero — ou no prejuízo.</div></div>
+        <div class="cblock"><span class="cblock-label">Slide 4 — O número certo</span><div class="ctext">O ROAS MÍNIMO PARA LUCRAR
+
+Fórmula: 1 ÷ Margem de Lucro
+
+Margem de 30%? Seu ROAS mínimo é 3.33.
+Margem de 20%? Seu ROAS mínimo é 5.
+Margem de 40%? Seu ROAS mínimo é 2.5.
+
+Abaixo do mínimo = prejuízo garantido.</div></div>
+        <div class="cblock"><span class="cblock-label">Slide 5 — Armadilha</span><div class="ctext">A ARMADILHA DO ROAS ALTO
+
+Lojas com frete grátis + desconto + custo alto podem ter ROAS 6 e ainda assim perder dinheiro.
+
+O ROAS não considera: frete, devoluções, impostos, custo do produto.</div></div>
+        <div class="cblock"><span class="cblock-label">Slide 6 — O que usar</span><div class="ctext">USE MER (MARKETING EFFICIENCY RATIO)
+
+MER = Receita Total ÷ Total Gasto em Ads
+
+Ele considera TODOS os canais, não só um anúncio.
+É a métrica real da saúde do seu negócio.</div></div>
+        <div class="cblock"><span class="cblock-label">Slide 7 — CTA</span><div class="ctext">Salva esse carrossel.
+
+Quando for analisar seus resultados, pensa: qual é meu ROAS mínimo com base na minha margem?
+
+Comenta aqui sua dúvida que eu respondo. 👇</div></div>
+        <div class="cblock"><span class="cblock-label">Legenda</span><div class="ctext">A métrica mais famosa do e-commerce pode estar te enganando todo mês.
+
+ROAS alto não é sinônimo de lucro. Depende da sua margem, do seu custo, do seu frete.
+
+Nesse carrossel eu explico como calcular o ROAS mínimo que você precisa ter para não trabalhar de graça.
+
+Salva e me conta: você já calculou o seu?
+
+#ecommerce #trafegopago #metaads #googleads #gestordetrafego #roas</div></div>
+      </div>
+      <div class="tc" id="4a">
+        <div class="score"><div class="score-n med">85</div><div class="score-l"><strong>Bom — 1 ajuste necessário</strong>Conteúdo educativo de alta qualidade. Posiciona você como especialista técnico. Slide 3 está denso demais.</div></div>
+        <div class="ablock">
+          <div class="ahdr">🔍 ANÁLISE DO ANALISTA DE CONTEÚDO</div>
+          <div class="abody">
+            <div class="crow"><span class="ci">✅</span><div><div class="clabel">Tema de alto valor percebido</div><div class="cdesc">ROAS é a métrica que todo anunciante olha. Desmistificá-la posiciona você acima da média dos gestores.</div></div></div>
+            <div class="crow"><span class="ci">✅</span><div><div class="clabel">Fórmulas visuais funcionam bem</div><div class="cdesc">Slides 4 e 6 com fórmulas práticas são salváveis. Esse tipo de slide gera muitos reposts e salvamentos.</div></div></div>
+            <div class="crow"><span class="ci">✅</span><div><div class="clabel">MER é diferencial real</div><div class="cdesc">Apresentar o MER como alternativa mostra profundidade técnica. Poucos gestores falam disso no Brasil.</div></div></div>
+            <div class="crow"><span class="ci">⚠️</span><div><div class="clabel">Slide 3 muito denso</div><div class="cdesc">Margem, lucro bruto e custo fixo no mesmo slide é muita informação. Quebre em dois slides para não perder o leitor.</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="tc" id="4f">
+        <div class="vsrow">
+          <div class="vsb antes"><div class="vsbl">⚠ Antes — Slide 3 (denso)</div>ROAS 4 parece ótimo. Mas...
+Se seu produto custa R$100 e você vende por R$150, sua margem é 33%.
+Com ROAS 4: para cada R$1.000 investido, fatura R$4.000, mas seu lucro bruto é só R$1.320.
+Depois de custos fixos, você pode estar no zero a zero — ou no prejuízo.</div>
+          <div class="vsb depois"><div class="vsbl">✅ Depois — Slide 3 e novo Slide 4</div>SLIDE 3:
+ROAS 4 parece ótimo. Mas depende.
+Produto a R$100, vende a R$150 = margem 33%.
+Com ROAS 4: fatura R$4k, mas seu lucro bruto real é R$1.320.
+
+NOVO SLIDE 4 (inserido):
+Parece lucro. Mas ainda faltam:
+- Custo fixo da operação
+- Frete e devoluções
+- Impostos
+
+Muita gente trabalha de graça sem saber.</div>
+        </div>
+        <div class="corr">
+          <span class="corr-label">✅ Estrutura Final Aprovada (agora 8 slides)</span>
+          <div class="corr-text">Slide 1 — Capa: ROAS Alto Não Significa Lucro (sem alteração)
+Slide 2 — O que é ROAS (sem alteração)
+Slide 3 — O problema parte 1: margem x faturamento (simplificado)
+Slide 4 — NOVO: O que o ROAS ignora (custo, frete, imposto)
+Slide 5 — ROAS Mínimo: a fórmula (antigo slide 4)
+Slide 6 — Armadilha do ROAS alto (antigo slide 5)
+Slide 7 — Use o MER (antigo slide 6)
+Slide 8 — CTA: salva + comenta (antigo slide 7)
+
+Legenda aprovada sem alterações.
+Melhor horário: terça 24/Fev entre 19h–21h.</div>
+        </div>
+        <div class="ctip"><strong>Status:</strong> ✅ Aprovado com inclusão de 1 slide. Total: 8 slides. Postar terça 24/Fev entre 19h–21h.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== POST 5 ====== -->
+<div class="sec sec-alt" id="p5">
+  <div class="sec-label">25 de Fevereiro — Quarta-feira</div>
+  <h2>POST <em>05</em> — Comunidade</h2>
+  <p class="sub">Pilar 3 | Carrossel educativo + engajamento | Jornada do Cliente</p>
+  <div class="post-card">
+    <div class="post-hdr" onclick="tog('b5','a5')">
+      <div class="post-num" style="background:var(--gold)">05</div>
+      <div class="post-meta">
+        <div class="post-date">Qua 25/Fev · Carrossel · Pilar 3 — Comunidade</div>
+        <div class="post-title">A JORNADA DO CLIENTE NO SEU E-COMMERCE (E ONDE VOCÊ ESTÁ PERDENDO ELE)</div>
+        <div class="post-badges"><span class="badge badge-fmt">Carrossel 6 slides</span><span class="badge b-ok">✓ Aprovado</span></div>
+      </div>
+      <div class="post-arr" id="a5">▼</div>
+    </div>
+    <div class="post-body" id="b5">
+      <div class="tabs">
+        <div class="tab on" onclick="stab('5','r')">📝 Rascunho</div>
+        <div class="tab" onclick="stab('5','a')">🔍 Análise</div>
+        <div class="tab" onclick="stab('5','f')">✅ Final</div>
+      </div>
+      <div class="tc on" id="5r">
+        <div class="cblock"><span class="cblock-label">Slide 1 — Capa</span><div class="ctext">A JORNADA DO CLIENTE NO SEU E-COMMERCE
+
+Você sabe em qual etapa está perdendo vendas?</div></div>
+        <div class="cblock"><span class="cblock-label">Slide 2 — Topo</span><div class="ctext">ETAPA 1: DESCOBERTA
+O cliente descobre você via anúncio, busca orgânica ou indicação.
+Aqui o problema: anúncio ruim, sem criativo atrativo, sem gancho.
+Resultado: alto CPM, baixo CTR.</div></div>
+        <div class="cblock"><span class="cblock-label">Slide 3 — Meio</span><div class="ctext">ETAPA 2: CONSIDERAÇÃO
+Ele clicou e chegou na sua loja.
+Aqui o problema: página lenta, fotos ruins, descrição genérica, sem prova social.
+Resultado: visitante que sai sem comprar.</div></div>
+        <div class="cblock"><span class="cblock-label">Slide 4 — Fundo</span><div class="ctext">ETAPA 3: DECISÃO
+Ele quer comprar mas trava no checkout.
+Frete caro, poucos meios de pagamento, processo longo.
+Resultado: 70% de abandono de carrinho.</div></div>
+        <div class="cblock"><span class="cblock-label">Slide 5 — Pós-venda</span><div class="ctext">ETAPA 4: PÓS-VENDA
+Comprou! Mas você sumiu?
+E-mail de confirmação, acompanhamento, pedido de avaliação.
+Cliente que volta gasta 5x mais que cliente novo.</div></div>
+        <div class="cblock"><span class="cblock-label">Slide 6 — Pergunta + CTA</span><div class="ctext">Em qual etapa você acredita que está perdendo mais clientes?
+
+A) Descoberta — poucos cliques nos anúncios
+B) Consideração — visitam mas não compram
+C) Decisão — carrinho abandonado
+D) Pós-venda — não voltam
+
+Comenta a letra! 👇</div></div>
+        <div class="cblock"><span class="cblock-label">Legenda</span><div class="ctext">A maioria dos e-commerces foca todo o esforço em atrair tráfego e esquece que o problema está dentro da loja.
+
+Essa jornada de 4 etapas é o mapa. Identifique onde você está perdendo clientes — e corrija um ponto de cada vez.
+
+Comenta a letra que mais se parece com a sua situação agora. Vou responder todos!
+
+#ecommerce #jornadacliente #trafegopago #lojavirtual #gestordetrafego</div></div>
+      </div>
+      <div class="tc" id="5a">
+        <div class="score"><div class="score-n">91</div><div class="score-l"><strong>Excelente — Aprovado direto</strong>Carrossel educativo + engajamento. Combina valor com comunidade. Estrutura perfeita para Pilar 3.</div></div>
+        <div class="ablock">
+          <div class="ahdr">🔍 ANÁLISE DO ANALISTA DE CONTEÚDO</div>
+          <div class="abody">
+            <div class="crow"><span class="ci">✅</span><div><div class="clabel">Estrutura narrativa de jornada</div><div class="cdesc">Etapa 1→2→3→4 cria progressão natural. O leitor vai passando pelos slides naturalmente identificando onde está o problema dele.</div></div></div>
+            <div class="crow"><span class="ci">✅</span><div><div class="clabel">Slide 6 fecha perfeito</div><div class="cdesc">Terminar com uma enquete nos próprios slides é uma tática pouco usada mas muito eficaz. Alto potencial de salvamento.</div></div></div>
+            <div class="crow"><span class="ci">✅</span><div><div class="clabel">Legenda com CTA de resposta</div><div class="cdesc">"Comenta a letra" + "Vou responder todos" é a fórmula certa para post de comunidade. Cria conversa real.</div></div></div>
+            <div class="crow"><span class="ci">✅</span><div><div class="clabel">Dados que validam autoridade</div><div class="cdesc">"Cliente que volta gasta 5x mais" no Slide 5 é um dado real que mostra profundidade de conhecimento.</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="tc" id="5f">
+        <div class="corr">
+          <span class="corr-label">✅ Aprovado sem alterações</span>
+          <div class="corr-text">POST APROVADO DIRETO — sem correções necessárias.
+
+Estrutura dos 6 slides mantida.
+Legenda aprovada.
+
+Melhor horário: quarta 25/Fev entre 12h–14h ou 19h–20h.</div>
+        </div>
+        <div class="ctip"><strong>Status:</strong> ✅ Aprovado. Design sugerido: fundo creme/bege, etapas numeradas em laranja, visual de mapa/fluxo. Postar quarta 25/Fev.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== POST 6 ====== -->
+<div class="sec" id="p6">
+  <div class="sec-label">26 de Fevereiro — Quinta-feira</div>
+  <h2>POST <em>06</em> — Prova Social</h2>
+  <p class="sub">Pilar 2 | Reels 50 segundos | Bastidor de auditoria real</p>
+  <div class="post-card">
+    <div class="post-hdr" onclick="tog('b6','a6')">
+      <div class="post-num" style="background:var(--green)">06</div>
+      <div class="post-meta">
+        <div class="post-date">Qui 26/Fev · Reels 50s · Pilar 2 — Prova Social</div>
+        <div class="post-title">AUDITEI UM E-COMMERCE DE R$200K/MÊS — VEJA O QUE ENCONTREI</div>
+        <div class="post-badges"><span class="badge badge-fmt">Reels 50s</span><span class="badge b-ok">✓ Aprovado</span></div>
+      </div>
+      <div class="post-arr" id="a6">▼</div>
+    </div>
+    <div class="post-body" id="b6">
+      <div class="tabs">
+        <div class="tab on" onclick="stab('6','r')">📝 Roteiro</div>
+        <div class="tab" onclick="stab('6','a')">🔍 Análise</div>
+        <div class="tab" onclick="stab('6','f')">✅ Final</div>
+      </div>
+      <div class="tc on" id="6r">
+        <div class="cblock"><span class="cblock-label">Roteiro</span><div class="ctext">[0–4s] GANCHO:
+"Uma loja que fatura R$200 mil por mês me pediu uma auditoria. O que encontrei surpreendeu até mim."
+
+[4–15s] PROBLEMA 1:
+"O Google Ads estava rodando, o Meta Ads estava rodando, mas sem comunicação entre eles. Estavam competindo pelo mesmo cliente."
+
+[15–28s] PROBLEMA 2:
+"O criativo top da campanha — aquele que trazia 60% das vendas — tinha mais de 4 meses. Estava cansado. A frequência de exibição estava em 8. O público já tinha visto o anúncio 8 vezes."
+
+[28–40s] PROBLEMA 3:
+"O carrinho abandonado tinha e-mail automático. Mas o e-mail chegava 3 dias depois. Em 3 dias o cliente já comprou do concorrente."
+
+[40–50s] CTA:
+"Esses três problemas juntos estavam custando em torno de R$40 a R$60 mil por mês em vendas perdidas. Se você quer uma auditoria assim no seu negócio, link na bio."</div></div>
+        <div class="cblock"><span class="cblock-label">Legenda</span><div class="ctext">Loja grande não significa loja saudável.
+
+Às vezes quanto maior o negócio, maiores os problemas invisíveis.
+
+3 erros silenciosos custando até R$60k/mês.
+
+Comenta: qual desses três erros você identificou no seu negócio?
+
+#ecommerce #auditoria #metaads #googleads #trafegopago #gestordetrafego</div></div>
+      </div>
+      <div class="tc" id="6a">
+        <div class="score"><div class="score-n">92</div><div class="score-l"><strong>Excelente — Aprovado direto</strong>Reels de bastidor de auditoria é o conteúdo mais poderoso para prova social. Roteiro bem construído.</div></div>
+        <div class="ablock">
+          <div class="ahdr">🔍 ANÁLISE DO ANALISTA DE CONTEÚDO</div>
+          <div class="abody">
+            <div class="crow"><span class="ci">✅</span><div><div class="clabel">Gancho de autoridade máxima</div><div class="cdesc">"R$200k/mês + auditoria" já no início posiciona você como especialista de alto nível. Gera curiosidade instantânea.</div></div></div>
+            <div class="crow"><span class="ci">✅</span><div><div class="clabel">3 problemas específicos e visuais</div><div class="cdesc">Frequência 8, e-mail chegando 3 dias depois — detalhes técnicos específicos que provam que você realmente faz isso, não só fala.</div></div></div>
+            <div class="crow"><span class="ci">✅</span><div><div class="clabel">CTA de conversão bem posicionado</div><div class="cdesc">Este é o post 6 de 7 — a audiência já recebeu muito valor. CTA de auditoria aqui é natural e não invasivo.</div></div></div>
+            <div class="crow"><span class="ci">✅</span><div><div class="clabel">Legenda curta e de impacto</div><div class="cdesc">"Loja grande não significa loja saudável" é uma frase memorável. Funciona como headline de qualidade.</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="tc" id="6f">
+        <div class="corr">
+          <span class="corr-label">✅ Aprovado sem alterações</span>
+          <div class="corr-text">POST APROVADO DIRETO — sem correções necessárias.
+
+Roteiro e legenda aprovados na íntegra.
+
+Dica de gravação: mostrar a tela do gerenciador de anúncios (com dados anonimizados) enquanto narra aumenta muito a credibilidade.
+
+Melhor horário: quinta 26/Fev entre 18h–20h.</div>
+        </div>
+        <div class="ctip"><strong>Status:</strong> ✅ Aprovado. Gravar mostrando tela com dados reais (cliente anônimo). Postar quinta 26/Fev entre 18h–20h.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== POST 7 ====== -->
+<div class="sec sec-alt" id="p7">
+  <div class="sec-label">27 de Fevereiro — Sexta-feira</div>
+  <h2>POST <em>07</em> — Conversão</h2>
+  <p class="sub">Pilar 4 | Post imagem + CTA estratégico | Fechamento da semana</p>
+  <div class="post-card">
+    <div class="post-hdr" onclick="tog('b7','a7')">
+      <div class="post-num" style="background:#6b3fa0">07</div>
+      <div class="post-meta">
+        <div class="post-date">Sex 27/Fev · Post + CTA · Pilar 4 — Conversão</div>
+        <div class="post-title">VOCÊ ESTÁ PRONTO PARA ESCALAR? (TESTE DE 3 PERGUNTAS)</div>
+        <div class="post-badges"><span class="badge badge-fmt">Post Imagem + CTA</span><span class="badge b-fix">✎ Corrigido</span></div>
+      </div>
+      <div class="post-arr" id="a7">▼</div>
+    </div>
+    <div class="post-body" id="b7">
+      <div class="tabs">
+        <div class="tab on" onclick="stab('7','r')">📝 Rascunho</div>
+        <div class="tab" onclick="stab('7','a')">🔍 Análise</div>
+        <div class="tab" onclick="stab('7','f')">✅ Final</div>
+      </div>
+      <div class="tc on" id="7r">
+        <div class="cblock"><span class="cblock-label">Imagem — Texto central</span><div class="ctext">VOCÊ ESTÁ PRONTO PARA ESCALAR?
+
+Responda sim ou não:
+
+1. Você sabe seu ROAS mínimo para lucrar?
+2. Seu checkout está otimizado?
+3. Você tem retargeting ativo?
+
+Se respondeu não para alguma, a gente precisa conversar.</div></div>
+        <div class="cblock"><span class="cblock-label">Legenda Original</span><div class="ctext">Essa semana falei sobre os erros que travam e-commerces, sobre ROAS, sobre jornada do cliente.
+
+Agora uma pergunta direta: seu negócio está estruturado para crescer?
+
+Se você respondeu não para pelo menos uma das 3 perguntas — seu e-commerce ainda não está pronto para escalar com segurança.
+
+É aqui que eu entro.
+
+Trabalho com donos de e-commerce que querem estrutura + tráfego que converte de verdade.
+
+Quer entender como funciona? Me chama no direct ou acessa o link da bio.
+
+@ojoandersonmaia
+#ecommerce #trafegopago #metaads #googleads #escala</div></div>
+      </div>
+      <div class="tc" id="7a">
+        <div class="score"><div class="score-n med">79</div><div class="score-l"><strong>Regular — Precisa de ajuste no tom</strong>Estrutura certa para post de conversão. Mas a legenda fica agressiva demais no final. Ajuste o tom da oferta.</div></div>
+        <div class="ablock">
+          <div class="ahdr">🔍 ANÁLISE DO ANALISTA DE CONTEÚDO</div>
+          <div class="abody">
+            <div class="crow"><span class="ci">✅</span><div><div class="clabel">As 3 perguntas são perfeitas</div><div class="cdesc">Cada pergunta conecta com um post da semana. Quem acompanhou a semana toda sente que chegou num ponto de chegada natural.</div></div></div>
+            <div class="crow"><span class="ci">✅</span><div><div class="clabel">Timing perfeito</div><div class="cdesc">Post 7 de 7, sexta-feira, depois de 6 posts de valor. A audiência já está aquecida. Conversão aqui é legítima.</div></div></div>
+            <div class="crow"><span class="ci">⚠️</span><div><div class="clabel">Tom da oferta está invasivo</div><div class="cdesc">"É aqui que eu entro" + "me chama no direct" na sequência soa como venda forçada. Suavize para uma oferta de ajuda genuína.</div></div></div>
+            <div class="crow"><span class="ci">⚠️</span><div><div class="clabel">Falta amarrar a semana</div><div class="cdesc">A legenda deveria começar reconhecendo a jornada da semana — isso cria continuidade e demonstra que o conteúdo foi planejado (autoridade).</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="tc" id="7f">
+        <div class="vsrow">
+          <div class="vsb antes"><div class="vsbl">⚠ Antes — Final da legenda</div>"É aqui que eu entro.
+Trabalho com donos de e-commerce que querem estrutura + tráfego que converte de verdade.
+Quer entender como funciona? Me chama no direct ou acessa o link da bio."</div>
+          <div class="vsb depois"><div class="vsbl">✅ Depois — Final da legenda</div>"Se respondeu não para alguma dessas — não é fraqueza, é onde está a oportunidade.
+
+Trabalho com donos de e-commerce exatamente nesse ponto: estrutura antes de escala.
+
+Se fizer sentido conversar, o link para um diagnóstico gratuito está na bio. Sem compromisso."</div>
+        </div>
+        <div class="corr">
+          <span class="corr-label">✅ Legenda Final Aprovada</span>
+          <div class="corr-text">Essa semana falei sobre erros que travam e-commerces, sobre ROAS, sobre jornada do cliente, sobre os problemas silenciosos que custam R$40k por mês.
+
+Agora uma pergunta direta: o seu negócio está estruturado para crescer?
+
+As 3 perguntas na imagem são o diagnóstico mínimo.
+
+Se respondeu não para alguma — não é fraqueza, é onde está a oportunidade de crescimento real.
+
+Trabalho com donos de e-commerce nesse ponto exato: estrutura antes de escala, tráfego que converte de verdade.
+
+Se fizer sentido conversar, o link para um diagnóstico gratuito está na bio. Sem compromisso.
+
+👇 Comenta aqui qual das 3 perguntas você respondeu "não"
+
+#ecommerce #trafegopago #metaads #googleads #escalaecommerce #gestordetrafego</div>
+        </div>
+        <div class="ctip"><strong>Status:</strong> ✅ Aprovado. Design: fundo escuro com as 3 perguntas em blocos. Visual de checklist. Postar sexta 27/Fev entre 18h–20h.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESUMO -->
+<div class="sec">
+  <div class="sec-label">Resumo Executivo</div>
+  <h2>TUDO <em>ORGANIZADO</em></h2>
+  <p class="sub">Ordem de execução para a criação. Envie este documento junto com as instruções de design para o criador.</p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:var(--border);border:1px solid var(--border)">
+    <div style="background:white;padding:20px 22px">
+      <div style="font-family:'JetBrains Mono';font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--orange);margin-bottom:8px">Sex 20/Fev — 18h</div>
+      <div style="font-family:'Bebas Neue';font-size:17px;margin-bottom:4px">POST 01 — 5 Erros Carrossel</div>
+      <div style="font-size:11px;color:var(--gray-dark)">8 slides · Fundo preto · Carrossel · Pilar 1</div>
+      <div style="margin-top:8px;font-family:'JetBrains Mono';font-size:9px;background:#fff8e1;color:var(--gold);padding:3px 8px;display:inline-block">✎ Slide 6 e 8 corrigidos</div>
+    </div>
+    <div style="background:white;padding:20px 22px">
+      <div style="font-family:'JetBrains Mono';font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:8px">Sáb 21/Fev — 10h</div>
+      <div style="font-family:'Bebas Neue';font-size:17px;margin-bottom:4px">POST 02 — Enquete Comunidade</div>
+      <div style="font-size:11px;color:var(--gray-dark)">Post + 3 Stories · Pilar 3</div>
+      <div style="margin-top:8px;font-family:'JetBrains Mono';font-size:9px;background:#edf7f2;color:var(--green);padding:3px 8px;display:inline-block">✓ Aprovado direto</div>
+    </div>
+    <div style="background:white;padding:20px 22px">
+      <div style="font-family:'JetBrains Mono';font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--green);margin-bottom:8px">Seg 23/Fev — 12h</div>
+      <div style="font-family:'Bebas Neue';font-size:17px;margin-bottom:4px">POST 03 — Case R$30k Reels</div>
+      <div style="font-size:11px;color:var(--gray-dark)">Reels 45s · Pilar 2 · Gravar câmera</div>
+      <div style="margin-top:8px;font-family:'JetBrains Mono';font-size:9px;background:#fff8e1;color:var(--gold);padding:3px 8px;display:inline-block">✎ Roteiro [10-25s] e CTA corrigidos</div>
+    </div>
+    <div style="background:white;padding:20px 22px">
+      <div style="font-family:'JetBrains Mono';font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--orange);margin-bottom:8px">Ter 24/Fev — 19h</div>
+      <div style="font-family:'Bebas Neue';font-size:17px;margin-bottom:4px">POST 04 — ROAS Carrossel</div>
+      <div style="font-size:11px;color:var(--gray-dark)">8 slides (+1 novo) · Fundo escuro · Pilar 1</div>
+      <div style="margin-top:8px;font-family:'JetBrains Mono';font-size:9px;background:#fff8e1;color:var(--gold);padding:3px 8px;display:inline-block">✎ Slide 3 dividido em 2</div>
+    </div>
+    <div style="background:white;padding:20px 22px">
+      <div style="font-family:'JetBrains Mono';font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:8px">Qua 25/Fev — 12h</div>
+      <div style="font-family:'Bebas Neue';font-size:17px;margin-bottom:4px">POST 05 — Jornada Carrossel</div>
+      <div style="font-size:11px;color:var(--gray-dark)">6 slides · Visual de fluxo · Pilar 3</div>
+      <div style="margin-top:8px;font-family:'JetBrains Mono';font-size:9px;background:#edf7f2;color:var(--green);padding:3px 8px;display:inline-block">✓ Aprovado direto</div>
+    </div>
+    <div style="background:white;padding:20px 22px">
+      <div style="font-family:'JetBrains Mono';font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--green);margin-bottom:8px">Qui 26/Fev — 18h</div>
+      <div style="font-family:'Bebas Neue';font-size:17px;margin-bottom:4px">POST 06 — Auditoria Reels</div>
+      <div style="font-size:11px;color:var(--gray-dark)">Reels 50s · Mostrar tela · Pilar 2</div>
+      <div style="margin-top:8px;font-family:'JetBrains Mono';font-size:9px;background:#edf7f2;color:var(--green);padding:3px 8px;display:inline-block">✓ Aprovado direto</div>
+    </div>
+    <div style="background:white;padding:20px 22px;grid-column:span 1">
+      <div style="font-family:'JetBrains Mono';font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#6b3fa0;margin-bottom:8px">Sex 27/Fev — 18h</div>
+      <div style="font-family:'Bebas Neue';font-size:17px;margin-bottom:4px">POST 07 — CTA Conversão</div>
+      <div style="font-size:11px;color:var(--gray-dark)">Post imagem · Checklist visual · Pilar 4</div>
+      <div style="margin-top:8px;font-family:'JetBrains Mono';font-size:9px;background:#fff8e1;color:var(--gold);padding:3px 8px;display:inline-block">✎ Tom da oferta suavizado</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="logo">@ojoanderson<em>maia</em></div>
+  <p>Criado por IA · Analista de Conteúdo interno · Fevereiro 2025<br>Metodologia: G.A.V.E. · Godin · Cialdini · Brunson · Sheridan</p>
+</footer>
+
+<script>
+function tog(bodyId, arrId) {
+  var b = document.getElementById(bodyId);
+  var a = document.getElementById(arrId);
+  if (b.classList.contains('open')) {
+    b.classList.remove('open');
+    a.textContent = '▼';
+  } else {
+    b.classList.add('open');
+    a.textContent = '▲';
+  }
+}
+function stab(post, tab) {
+  var tabs = document.querySelectorAll('#b' + post + ' .tab');
+  var tcs = document.querySelectorAll('#b' + post + ' .tc');
+  tabs.forEach(function(t) { t.classList.remove('on'); });
+  tcs.forEach(function(t) { t.classList.remove('on'); });
+  var idx = tab === 'r' ? 0 : tab === 'a' ? 1 : 2;
+  tabs[idx].classList.add('on');
+  var tcId = post + tab;
+  var tcEl = document.getElementById(tcId);
+  if (tcEl) tcEl.classList.add('on');
+}
+// Animate stats on load
+window.addEventListener('load', function() {
+  var stats = document.querySelectorAll('.stat-val');
+  stats.forEach(function(s) {
+    s.style.opacity = '0';
+    s.style.transform = 'translateY(10px)';
+    s.style.transition = 'opacity .4s, transform .4s';
+    setTimeout(function() {
+      s.style.opacity = '1';
+      s.style.transform = 'translateY(0)';
+    }, 200);
+  });
+});
+</script>
+</body>
+</html>
